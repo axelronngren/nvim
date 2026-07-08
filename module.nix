@@ -60,11 +60,9 @@ in
 
     xdg.configFile."nvim/lua".source = cfg.luaSource;
 
-    # Tools the plugins shell out to (rg, fd, stylua, the LSPs).
-    # Shell-wide so they're available outside the editor too.
-    home.packages = tools;
-
-    # Clipboard integration for Wayland (wl-copy / wl-paste).
-    home.packages = [ pkgs.wl-clipboard ];
+    # Tools the plugins shell out to (rg, fd, stylua, the LSPs),
+    # plus clipboard integration for Wayland. Shell-wide so they're
+    # available outside the editor too.
+    home.packages = tools ++ [ pkgs.wl-clipboard ];
   };
 }
