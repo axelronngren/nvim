@@ -16,12 +16,13 @@ let
   # rtp, `require("config")` resolves to <rtp>/lua/config.lua and the
   # whole tree loads as one require-graph.
   luaTree = stdenvNoCC.mkDerivation {
-    name = "nvim-lua-tree";
+    pname = "nvim-lua-tree";
+    version = "0.1.0";
     src = ./lua;
     dontStrip = true;
     installPhase = ''
-      mkdir -p $out
-      cp -r ./lua $out/lua
+      mkdir -p $out/lua
+      cp -r . $out/lua
     '';
   };
 
