@@ -38,7 +38,7 @@ let
   # PATH for the plugins that shell out — fzf-lua in particular uses
   # rg and fd when their respective actions are invoked.
   nvim = wrapNeovimUnstable neovim-unwrapped {
-    inherit pluginList;
+    plugins = pluginList;
     luaRcContent = ''
       -- Prepend the local Lua tree to runtimepath; the wrapper places
       -- the luaTree derivation on rtp, but we want a deterministic
