@@ -13,14 +13,22 @@
 #   }
 #
 # The module installs:
-#   - nvim with the pinned plugin list (plugins.nix)
-#   - the editor-coupled tools (tools.nix) on PATH via extraPackages
+#   - nvim with the pinned plugin list (plugins.nix) — via programs.neovim
 #   - the Lua tree as ~/.config/nvim/lua/ via xdg.configFile
 #   - `initLua = 'require("config")'` as the bootstrap
+#   - wl-clipboard for system clipboard
 #
-# LSPs/formatters/grep tools are NOT in this module's home.packages
-# (they are shell tools, not editor-internal). The standalone package
-# in this flake's `default` puts them on PATH inside the wrapper.
+# Tool placement (deliberate):
+#   The 8 editor-coupled tools (rg, fd, stylua, the 5 LSPs) are
+#   added to `home.packages` here, i.e. SHELL-WIDE on the host.
+#   This is a deliberate choice: rg and fd are general shell tools
+#   used outside the editor (tig, scripts, manual find/grep), and
+#   hoisting the LSPs to shell PATH lets `nvim -d` style invocations
+#   and `LSP=` env-var overrides resolve them consistently. The
+#   editor-scoped PATH (tools available ONLY inside the nvim
+#   process, so a `nix run github:.../nvim` on a non-Nix host
+#   still finds them) is what `packages.default` in this flake
+#   produces — see package.nix for that path.
 { config, lib, pkgs, ... }:
 
 let
