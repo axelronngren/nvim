@@ -1,5 +1,22 @@
 vim.opt.termguicolors = true
-vim.cmd.colorscheme("retrobox")
+
+-- ============================================================================
+-- THEME SELECTION
+-- ============================================================================
+-- lua/matugen.lua is generated (and gitignored) by noctalia's neovim
+-- template — it re-renders from the active shell palette whenever it
+-- changes. When it and base16-nvim are both available, the shell palette
+-- owns the colorscheme; on machines without noctalia (or before the
+-- plugin is installed) everything falls back to retrobox + the Arsenal
+-- chrome below.
+local noctalia = (function()
+  local ok, matugen = pcall(require, "matugen")
+  return ok and pcall(matugen.setup)
+end)()
+
+if not noctalia then
+  vim.cmd.colorscheme("retrobox")
+end
 
 -- ============================================================================
 -- ARSENAL PALETTE
@@ -14,7 +31,7 @@ local arsenal = {
 }
 
 -- ============================================================================
--- TRANSPARENCY
+-- TRANSPARENCY (both themes — kitty is translucent)
 -- ============================================================================
 local transparent_groups = {
   "Normal",
@@ -29,18 +46,38 @@ local transparent_groups = {
   "TabLineFill",
   "TabLineSel",
   "ColorColumn",
+  "NvimTreeNormal",
+  "NvimTreeNormalNC",
+  "NvimTreeSignColumn",
+  "NvimTreeEndOfBuffer",
 }
 for _, g in ipairs(transparent_groups) do
   vim.api.nvim_set_hl(0, g, { bg = "none" })
 end
 
 -- ============================================================================
+-- YANK BLINK (both themes)
+-- ============================================================================
+if noctalia then
+  vim.api.nvim_set_hl(0, "YankHighlight", { link = "IncSearch" })
+else
+  vim.api.nvim_set_hl(0, "YankHighlight", { bg = arsenal.red, fg = arsenal.cream })
+end
+vim.api.nvim_create_autocmd("TextYankPost", {
+  callback = function()
+    vim.hl.on_yank({ higroup = "YankHighlight", timeout = 200 })
+  end,
+})
+
+-- Everything below is Arsenal-specific chrome; the noctalia palette
+-- already styles these groups coherently through base16-nvim.
+if noctalia then
+  return arsenal
+end
+
+-- ============================================================================
 -- NVIMTREE
 -- ============================================================================
-vim.api.nvim_set_hl(0, "NvimTreeNormal",           { bg = "none" })
-vim.api.nvim_set_hl(0, "NvimTreeNormalNC",         { bg = "none" })
-vim.api.nvim_set_hl(0, "NvimTreeSignColumn",       { bg = "none" })
-vim.api.nvim_set_hl(0, "NvimTreeEndOfBuffer",      { bg = "none" })
 vim.api.nvim_set_hl(0, "NvimTreeWinSeparator",     { fg = "#2a2a2a", bg = "none" })
 vim.api.nvim_set_hl(0, "NvimTreeFileName",         { fg = arsenal.cream })
 vim.api.nvim_set_hl(0, "NvimTreeFolderName",       { fg = arsenal.red, bold = true })
@@ -70,16 +107,6 @@ vim.api.nvim_set_hl(0, "Search",    { bg = arsenal.red, fg = arsenal.cream })
 vim.api.nvim_set_hl(0, "IncSearch", { bg = arsenal.cream, fg = arsenal.dark_red, bold = true })
 vim.api.nvim_set_hl(0, "CurSearch", { bg = arsenal.cream, fg = arsenal.dark_red, bold = true })
 vim.api.nvim_set_hl(0, "Cursor",    { fg = arsenal.cream, bg = arsenal.red })
-
--- ============================================================================
--- YANK BLINK
--- ============================================================================
-vim.api.nvim_set_hl(0, "YankHighlight", { bg = arsenal.red, fg = arsenal.cream })
-vim.api.nvim_create_autocmd("TextYankPost", {
-  callback = function()
-    vim.hl.on_yank({ higroup = "YankHighlight", timeout = 200 })
-  end,
-})
 
 -- ============================================================================
 -- FZF-LUA
