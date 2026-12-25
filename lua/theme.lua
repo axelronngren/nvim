@@ -1,140 +1,85 @@
 vim.opt.termguicolors = true
+vim.opt.background = "dark"
 
--- ============================================================================
--- THEME SELECTION
--- ============================================================================
--- lua/matugen.lua is generated (and gitignored) by noctalia's neovim
--- template — it re-renders from the active shell palette whenever it
--- changes. When it and base16-nvim are both available, the shell palette
--- owns the colorscheme; on machines without noctalia (or before the
--- plugin is installed) everything falls back to retrobox + the Arsenal
--- chrome below.
-local noctalia = (function()
-  local ok, matugen = pcall(require, "matugen")
-  return ok and pcall(matugen.setup)
-end)()
+-- The palette. A machine can replace any of these through vim.g.palette.
+local p = vim.tbl_extend("force", {
+  ["steel-crown"] = "#120F22",
+  ["aperol-spritz"] = "#BD651E",
+  ["buff-cream"] = "#EFE4C9",
+  ["warm-tan"] = "#A59065",
+  ["slate-feather"] = "#96979F",
+  ["open-sky"] = "#61A1FD",
+  ["navy-panel"] = "#1C1830",
+  ["navy-hover"] = "#26213C",
+  ["outline-grey"] = "#4F4A5E",
+  ["sky-bright"] = "#8AB9FF",
+  ["paper-white"] = "#FBF6EB",
 
-if not noctalia then
-  vim.cmd.colorscheme("retrobox")
-end
+  -- Extra colours for code
+  ["bright-orange"] = "#D9803A",
+  ["signal-red"] = "#E5484D",
+  ["amber"] = "#E0B050",
+  ["soft-green"] = "#8FAE6B",
+  ["line-grey"] = "#6F6A80",
+}, vim.g.palette or {})
 
--- ============================================================================
--- ARSENAL PALETTE
--- ============================================================================
-local arsenal = {
-  red      = "#c0392b",
-  dark_red = "#7a1a1a",
-  cream    = "#f5f0e8",
-  beige    = "#d4c8b8",
-  muted    = "#8b4030",
-  text     = "#1a1a1a",
-}
-
--- ============================================================================
--- TRANSPARENCY (both themes — kitty is translucent)
--- ============================================================================
-local transparent_groups = {
-  "Normal",
-  "NormalNC",
-  "EndOfBuffer",
-  "NormalFloat",
-  "FloatBorder",
-  "SignColumn",
-  "StatusLine",
-  "StatusLineNC",
-  "TabLine",
-  "TabLineFill",
-  "TabLineSel",
-  "ColorColumn",
-  "NvimTreeNormal",
-  "NvimTreeNormalNC",
-  "NvimTreeSignColumn",
-  "NvimTreeEndOfBuffer",
-}
-for _, g in ipairs(transparent_groups) do
-  vim.api.nvim_set_hl(0, g, { bg = "none" })
-end
-
--- ============================================================================
--- YANK BLINK (both themes)
--- ============================================================================
-if noctalia then
-  vim.api.nvim_set_hl(0, "YankHighlight", { link = "IncSearch" })
-else
-  vim.api.nvim_set_hl(0, "YankHighlight", { bg = arsenal.red, fg = arsenal.cream })
-end
-vim.api.nvim_create_autocmd("TextYankPost", {
-  callback = function()
-    vim.hl.on_yank({ higroup = "YankHighlight", timeout = 200 })
-  end,
+-- mini.base16 turns 16 colours into a full theme, plugins included
+require("mini.base16").setup({
+  palette = {
+    base00 = p["steel-crown"], -- background
+    base01 = p["navy-panel"], -- status line, popups
+    base02 = p["navy-hover"], -- selection
+    base03 = p["slate-feather"], -- comments
+    base04 = p["slate-feather"], -- quiet text
+    base05 = p["buff-cream"], -- text
+    base06 = p["buff-cream"],
+    base07 = p["paper-white"],
+    base08 = p["signal-red"], -- errors, removed lines
+    base09 = p["bright-orange"], -- numbers, constants
+    base0A = p["sky-bright"], -- types, search
+    base0B = p["warm-tan"], -- strings
+    base0C = p["sky-bright"], -- special characters
+    base0D = p["open-sky"], -- functions
+    base0E = p["bright-orange"], -- keywords
+    base0F = p["slate-feather"], -- brackets and commas
+  },
 })
 
--- Everything below is Arsenal-specific chrome; the noctalia palette
--- already styles these groups coherently through base16-nvim.
-if noctalia then
-  return arsenal
+local function hl(group, spec)
+  vim.api.nvim_set_hl(0, group, spec)
 end
+hl("Identifier", { fg = p["buff-cream"] })
+hl("@variable", { fg = p["buff-cream"] })
+hl("Comment", { fg = p["slate-feather"], italic = true })
+hl("LineNr", { fg = p["line-grey"] })
+hl("LineNrAbove", { fg = p["line-grey"] })
+hl("LineNrBelow", { fg = p["line-grey"] })
+hl("SignColumn", {})
+hl("CursorLineNr", { fg = p["bright-orange"], bold = true })
+hl("WinSeparator", { fg = p["outline-grey"] })
+hl("FloatBorder", { fg = p["outline-grey"], bg = p["navy-panel"] })
 
--- ============================================================================
--- NVIMTREE
--- ============================================================================
-vim.api.nvim_set_hl(0, "NvimTreeWinSeparator",     { fg = "#2a2a2a", bg = "none" })
-vim.api.nvim_set_hl(0, "NvimTreeFileName",         { fg = arsenal.cream })
-vim.api.nvim_set_hl(0, "NvimTreeFolderName",       { fg = arsenal.red, bold = true })
-vim.api.nvim_set_hl(0, "NvimTreeOpenedFolderName", { fg = arsenal.red, bold = true })
-vim.api.nvim_set_hl(0, "NvimTreeEmptyFolderName",  { fg = arsenal.muted })
-vim.api.nvim_set_hl(0, "NvimTreeRootFolder",       { fg = arsenal.red, bold = true })
-vim.api.nvim_set_hl(0, "NvimTreeGitDirty",         { fg = arsenal.muted })
-vim.api.nvim_set_hl(0, "NvimTreeGitNew",           { fg = arsenal.red })
-vim.api.nvim_set_hl(0, "NvimTreeIndentMarker",     { fg = arsenal.muted })
-vim.api.nvim_set_hl(0, "NvimTreeFolderIcon",       { fg = arsenal.red })
+hl("@keyword.return", { link = "Keyword" })
 
--- ============================================================================
--- STATUSLINE / CURSOR
--- ============================================================================
-vim.api.nvim_set_hl(0, "CursorLine",     { bg = arsenal.beige })
-vim.api.nvim_set_hl(0, "CursorLineNr",   { fg = arsenal.red, bold = true })
-vim.api.nvim_set_hl(0, "StatusLine",     { fg = arsenal.red, bg = "none" })
-vim.api.nvim_set_hl(0, "StatusLineNC",   { fg = arsenal.muted, bg = "none" })
-vim.api.nvim_set_hl(0, "StatusLineBold", { fg = arsenal.red, bg = "none", bold = true })
+-- Warnings in amber, so they don't look like keywords
+for _, group in ipairs({ "DiagnosticWarn", "DiagnosticVirtualTextWarn", "DiagnosticSignWarn", "DiagnosticFloatingWarn" }) do
+  hl(group, { fg = p["amber"] })
+end
+hl("DiagnosticUnderlineWarn", { underline = true, sp = p["amber"] })
 
--- ============================================================================
--- SELECTION & SEARCH
--- ============================================================================
-vim.api.nvim_set_hl(0, "Visual",    { bg = arsenal.dark_red, fg = arsenal.cream })
-vim.api.nvim_set_hl(0, "VisualNOS", { bg = arsenal.dark_red, fg = arsenal.cream })
-vim.api.nvim_set_hl(0, "Search",    { bg = arsenal.red, fg = arsenal.cream })
-vim.api.nvim_set_hl(0, "IncSearch", { bg = arsenal.cream, fg = arsenal.dark_red, bold = true })
-vim.api.nvim_set_hl(0, "CurSearch", { bg = arsenal.cream, fg = arsenal.dark_red, bold = true })
-vim.api.nvim_set_hl(0, "Cursor",    { fg = arsenal.cream, bg = arsenal.red })
+-- Git: green for added, blue for changed, red for removed
+for group, colour in pairs({ Added = "soft-green", Changed = "open-sky", Removed = "signal-red" }) do
+  hl(group, { fg = p[colour] })
+end
+hl("GitSignsAdd", { fg = p["soft-green"] })
+hl("GitSignsChange", { fg = p["open-sky"] })
+hl("GitSignsDelete", { fg = p["signal-red"] })
 
--- ============================================================================
--- FZF-LUA
--- ============================================================================
-vim.api.nvim_set_hl(0, "FzfLuaNormal",        { fg = arsenal.text, bg = "none" })
-vim.api.nvim_set_hl(0, "FzfLuaBorder",        { fg = arsenal.red, bg = "none" })
-vim.api.nvim_set_hl(0, "FzfLuaCursorLine",    { bg = arsenal.red, fg = arsenal.cream })
-vim.api.nvim_set_hl(0, "FzfLuaSearch",        { fg = arsenal.red, bold = true })
-vim.api.nvim_set_hl(0, "FzfLuaPreviewNormal", { fg = arsenal.text, bg = "none" })
-
--- ============================================================================
--- BUFFERLINE
--- ============================================================================
--- Inactive tabs and fill area use beige bg (distinct from cream content area).
--- Active tab uses red bg with cream text.
-vim.api.nvim_set_hl(0, "BufferLineFill",               { bg = arsenal.beige })
-vim.api.nvim_set_hl(0, "BufferLineBackground",          { fg = arsenal.text,   bg = arsenal.beige })
-vim.api.nvim_set_hl(0, "BufferLineBufferSelected",      { fg = arsenal.cream,  bg = arsenal.red,   bold = true })
-vim.api.nvim_set_hl(0, "BufferLineBufferVisible",       { fg = arsenal.text,   bg = arsenal.beige })
-vim.api.nvim_set_hl(0, "BufferLineSeparator",           { fg = arsenal.muted,  bg = arsenal.beige })
-vim.api.nvim_set_hl(0, "BufferLineSeparatorSelected",   { fg = arsenal.cream,  bg = arsenal.red })
-vim.api.nvim_set_hl(0, "BufferLineSeparatorVisible",    { fg = arsenal.muted,  bg = arsenal.beige })
-vim.api.nvim_set_hl(0, "BufferLineModified",            { fg = arsenal.muted,  bg = arsenal.beige })
-vim.api.nvim_set_hl(0, "BufferLineModifiedSelected",    { fg = arsenal.cream,  bg = arsenal.red })
-vim.api.nvim_set_hl(0, "BufferLineTab",                 { fg = arsenal.text,   bg = arsenal.beige })
-vim.api.nvim_set_hl(0, "BufferLineTabSelected",         { fg = arsenal.cream,  bg = arsenal.red,   bold = true })
-vim.api.nvim_set_hl(0, "BufferLineTabSeparator",        { fg = arsenal.muted,  bg = arsenal.beige })
-vim.api.nvim_set_hl(0, "BufferLineTabSeparatorSelected",{ fg = arsenal.cream,  bg = arsenal.red })
-vim.api.nvim_set_hl(0, "BufferLineOffsetSeparator",     { fg = arsenal.muted,  bg = arsenal.beige })
-
-return arsenal
+-- Briefly highlight the text you just yanked
+vim.api.nvim_create_autocmd("TextYankPost", {
+  group = require("augroup"),
+  desc = "Highlight yanked text",
+  callback = function()
+    vim.hl.on_yank({ timeout = 200 })
+  end,
+})

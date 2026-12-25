@@ -33,16 +33,6 @@ vim.diagnostic.config({
   },
 })
 
--- Rounded borders on hover / signature help
-do
-  local orig = vim.lsp.util.open_floating_preview
-  function vim.lsp.util.open_floating_preview(contents, syntax, opts, ...)
-    opts = opts or {}
-    opts.border = opts.border or "rounded"
-    return orig(contents, syntax, opts, ...)
-  end
-end
-
 -- ============================================================================
 -- ON_ATTACH
 -- ============================================================================

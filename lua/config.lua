@@ -5,7 +5,6 @@ vim.g.maplocalleader = " "
 require("augroup")
 require("options")
 require("theme")
-require("statusline")
 require("keymaps")
 require("autocmds")
 require("plugins")

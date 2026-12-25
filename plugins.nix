@@ -25,7 +25,7 @@
   # Consumed by lua/theme.lua when noctalia's generated lua/matugen.lua
   # exists; without noctalia the theme falls back to retrobox.
   pkgs.vimPlugins.base16-nvim
-
+  pkgs.vimPlugins.nvim-lspconfig
   pkgs.vimPlugins.nvim-tree-lua
   pkgs.vimPlugins.fzf-lua
   pkgs.vimPlugins.mini-nvim
