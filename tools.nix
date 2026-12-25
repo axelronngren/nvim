@@ -19,4 +19,5 @@
   pkgs.stylua
   pkgs.ripgrep
   pkgs.fd
+  pkgs.lazygit
 ]

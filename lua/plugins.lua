@@ -109,7 +109,8 @@ require("mini.trailspace").setup({})
 require("mini.bufremove").setup({})
 require("mini.notify").setup({})
 require("mini.icons").setup({})
-
+require("mini.statusline").setup({})
+require("mini.jump2d")
 -- ============================================================================
 -- GITSIGNS
 -- ============================================================================
@@ -169,3 +170,10 @@ require("render-markdown").setup({
 -- MARKDOWN-PREVIEW
 -- ============================================================================
 vim.keymap.set("n", "<leader>mp", "<cmd>MarkdownPreviewToggle<cr>", { desc = "Toggle Markdown Preview" })
+
+-- ============================================================================
+-- LAZYGIT
+-- ============================================================================
+vim.keymap.set("n", "<leader>gg", function()
+  require("snacks").lazygit()
+end, { desc = "Open Lazygit" })

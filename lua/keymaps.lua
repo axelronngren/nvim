@@ -51,4 +51,7 @@ vim.keymap.set("n", "<leader>td", function()
   vim.diagnostic.enable(not vim.diagnostic.is_enabled())
 end, { desc = "Toggle diagnostics" })
 
-
+vim.keymap.set("i", "<Tab>", function()
+  local next_char = vim.fn.getline("."):sub(vim.fn.col("."), vim.fn.col("."))
+  return next_char:match("[%)%]}\"'`]") and "<Right>" or "<Tab>"
+end, { expr = true, desc = "Step past a closing bracket or quote" })
