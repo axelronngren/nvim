@@ -2,9 +2,9 @@ local augroup = require("augroup")
 
 vim.api.nvim_create_autocmd("TermClose", {
   group = augroup,
-  callback = function()
-    if vim.v.event.status == 0 then
-      vim.api.nvim_buf_delete(0, {})
+  callback = function(args)
+    if vim.v.event.status == 0 and vim.bo[args.buf].filetype ~= "snacks_terminal" then
+      vim.api.nvim_buf_delete(args.buf, {})
     end
   end,
 })

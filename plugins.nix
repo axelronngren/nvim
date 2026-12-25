@@ -38,4 +38,5 @@
   pkgs.vimPlugins.snacks-nvim
   pkgs.vimPlugins.bufferline-nvim
   pkgs.vimPlugins.vim-nix
+  pkgs.vimPlugins.grug-far-nvim
 ]

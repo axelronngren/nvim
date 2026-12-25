@@ -110,7 +110,7 @@ require("mini.bufremove").setup({})
 require("mini.notify").setup({})
 require("mini.icons").setup({})
 require("mini.statusline").setup({})
-require("mini.jump2d")
+require("mini.jump2d").setup({})
 -- ============================================================================
 -- GITSIGNS
 -- ============================================================================
@@ -175,5 +175,19 @@ vim.keymap.set("n", "<leader>mp", "<cmd>MarkdownPreviewToggle<cr>", { desc = "To
 -- LAZYGIT
 -- ============================================================================
 vim.keymap.set("n", "<leader>gg", function()
-  require("snacks").lazygit()
+  require("snacks").lazygit({
+    win = { keys = { term_normal = { "<esc>", "<esc>", mode = "t" } } },
+  })
 end, { desc = "Open Lazygit" })
+
+-- ============================================================================
+-- GRUG-FAR
+-- ============================================================================
+require("grug-far").setup({})
+
+vim.keymap.set("n", "<leader>sr", function()
+  require("grug-far").open()
+end, { desc = "Search and replace in project" })
+vim.keymap.set("x", "<leader>sr", function()
+  require("grug-far").with_visual_selection()
+end, { desc = "Search and replace selection" })

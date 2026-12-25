@@ -26,20 +26,20 @@ local p = vim.tbl_extend("force", {
 -- mini.base16 turns 16 colours into a full theme, plugins included
 require("mini.base16").setup({
   palette = {
-    base00 = p["steel-crown"], -- background
-    base01 = p["navy-panel"], -- status line, popups
-    base02 = p["navy-hover"], -- selection
+    base00 = p["steel-crown"],   -- background
+    base01 = p["navy-panel"],    -- status line, popups
+    base02 = p["navy-hover"],    -- selection
     base03 = p["slate-feather"], -- comments
     base04 = p["slate-feather"], -- quiet text
-    base05 = p["buff-cream"], -- text
+    base05 = p["buff-cream"],    -- text
     base06 = p["buff-cream"],
     base07 = p["paper-white"],
-    base08 = p["signal-red"], -- errors, removed lines
+    base08 = p["signal-red"],    -- errors, removed lines
     base09 = p["bright-orange"], -- numbers, constants
-    base0A = p["sky-bright"], -- types, search
-    base0B = p["warm-tan"], -- strings
-    base0C = p["sky-bright"], -- special characters
-    base0D = p["open-sky"], -- functions
+    base0A = p["sky-bright"],    -- types, search
+    base0B = p["warm-tan"],      -- strings
+    base0C = p["sky-bright"],    -- special characters
+    base0D = p["open-sky"],      -- functions
     base0E = p["bright-orange"], -- keywords
     base0F = p["slate-feather"], -- brackets and commas
   },
@@ -80,6 +80,6 @@ vim.api.nvim_create_autocmd("TextYankPost", {
   group = require("augroup"),
   desc = "Highlight yanked text",
   callback = function()
-    vim.hl.on_yank({ timeout = 200 })
+    vim.hl.hl_op({ timeout = 200 })
   end,
 })
