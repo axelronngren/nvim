@@ -1,4 +1,3 @@
-
 -- ============================================================================
 -- BUFFERLINE
 -- ============================================================================
@@ -109,34 +108,6 @@ require("mini.pairs").setup({})
 require("mini.trailspace").setup({})
 require("mini.bufremove").setup({})
 require("mini.notify").setup({})
-
--- ============================================================================
--- SMART QUIT
--- ============================================================================
-local function smart_quit()
-  local cur = vim.api.nvim_get_current_buf()
-  local other_buf = nil
-  for _, b in ipairs(vim.api.nvim_list_bufs()) do
-    if b ~= cur
-      and vim.api.nvim_buf_is_loaded(b)
-      and vim.bo[b].buftype == ""
-      and vim.api.nvim_buf_get_name(b) ~= ""
-    then
-      other_buf = b
-      break
-    end
-  end
-  if other_buf then
-    vim.api.nvim_win_set_buf(0, other_buf)
-    require("mini.bufremove").delete(cur)
-  else
-    vim.cmd("qa")
-  end
-end
-
-vim.api.nvim_create_user_command("Q", smart_quit, {})
-vim.cmd([[cnoreabbrev <expr> q (getcmdtype() == ':' && getcmdline() ==# 'q') ? 'Q' : 'q']])
-vim.keymap.set("n", "<leader>q", smart_quit, { desc = "Close current buffer" })
 require("mini.icons").setup({})
 
 -- ============================================================================
@@ -198,4 +169,3 @@ require("render-markdown").setup({
 -- MARKDOWN-PREVIEW
 -- ============================================================================
 vim.keymap.set("n", "<leader>mp", "<cmd>MarkdownPreviewToggle<cr>", { desc = "Toggle Markdown Preview" })
-

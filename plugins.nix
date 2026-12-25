@@ -37,4 +37,5 @@
   pkgs.vimPlugins.markdown-preview-nvim
   pkgs.vimPlugins.snacks-nvim
   pkgs.vimPlugins.bufferline-nvim
+  pkgs.vimPlugins.vim-nix
 ]
