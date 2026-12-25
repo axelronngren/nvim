@@ -20,4 +20,6 @@
   pkgs.ripgrep
   pkgs.fd
   pkgs.lazygit
+  pkgs.postgresql
+  pkgs.sqlite
 ]

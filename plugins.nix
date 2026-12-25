@@ -39,4 +39,7 @@
   pkgs.vimPlugins.bufferline-nvim
   pkgs.vimPlugins.vim-nix
   pkgs.vimPlugins.grug-far-nvim
+  pkgs.vimPlugins.vim-dadbod
+  pkgs.vimPlugins.vim-dadbod-ui
+  pkgs.vimPlugins.vim-dadbod-completion
 ]

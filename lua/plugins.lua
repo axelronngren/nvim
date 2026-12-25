@@ -191,3 +191,12 @@ end, { desc = "Search and replace in project" })
 vim.keymap.set("x", "<leader>sr", function()
   require("grug-far").with_visual_selection()
 end, { desc = "Search and replace selection" })
+
+-- ============================================================================
+-- DADBOD
+-- ============================================================================
+
+vim.g.db_ui_execute_on_save = 0 -- run queries with <leader>S, never by saving
+vim.g.db_ui_use_nerd_fonts = 1
+
+vim.keymap.set("n", "<leader>od", "<cmd>DBUIToggle<CR>", { desc = "Open database sidebar" })
