@@ -142,7 +142,13 @@ require("blink.cmp").setup({
     documentation = { auto_show = true },
   },
   signature = { enabled = true },
-  sources = { default = { "lsp", "path", "buffer", "snippets" } },
+  sources = {
+    default = { "lsp", "path", "buffer", "snippets" },
+    per_filetype = { sql = { "dadbod", "buffer" } },
+    providers = {
+      dadbod = { name = "Dadbod", module = "vim_dadbod_completion.blink" },
+    },
+  },
   snippets = {
     expand = function(snippet)
       require("luasnip").lsp_expand(snippet)
