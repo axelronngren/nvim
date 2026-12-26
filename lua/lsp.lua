@@ -17,8 +17,11 @@ vim.api.nvim_create_autocmd("BufWritePre", {
 
 -- Suggestions while typing, with Vim's keys: Ctrl-n, Ctrl-p, Ctrl-y and Ctrl-e
 require("blink.cmp").setup({
-  completion = { documentation = { auto_show = true } }, -- explain the chosen one
-  signature = { enabled = true },                        -- show a function's arguments after "("
+  completion = {
+    documentation = { auto_show = true },   -- explain the chosen one
+    accept = { resolve_timeout_ms = 2000 }, -- wait for the import line
+  },
+  signature = { enabled = true },           -- show a function's arguments after "("
   sources = {
     per_filetype = { sql = { "lsp", "dadbod", "buffer" } },
     providers = {
