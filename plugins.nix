@@ -1,44 +1,32 @@
 { pkgs }: [
-  # nvim-treesitter with the 17 parsers used by the Lua tree (must be the
-  # first entry — its .so files reference each other and order matters).
+  # Code colours, one parser per language
   (pkgs.vimPlugins.nvim-treesitter.withPlugins (p: [
-    p.vim
-    p.vimdoc
-    p.rust
-    p.c
-    p.cpp
-    p.go
-    p.html
-    p.css
-    p.javascript
-    p.json
+    p.python
+    p.nix
     p.lua
+    p.sql
+    p.bash
+    p.json
+    p.yaml
+    p.toml
     p.markdown
     p.markdown_inline
-    p.python
-    p.typescript
-    p.vue
-    p.svelte
-    p.bash
+    p.vim
+    p.vimdoc
   ]))
 
-  # Consumed by lua/theme.lua when noctalia's generated lua/matugen.lua
-  # exists; without noctalia the theme falls back to retrobox.
-  pkgs.vimPlugins.base16-nvim
-  pkgs.vimPlugins.nvim-lspconfig
-  pkgs.vimPlugins.nvim-tree-lua
-  pkgs.vimPlugins.fzf-lua
-  pkgs.vimPlugins.mini-nvim
-  pkgs.vimPlugins.gitsigns-nvim
-  pkgs.vimPlugins.blink-cmp
-  pkgs.vimPlugins.luasnip
-  pkgs.vimPlugins.which-key-nvim
-  pkgs.vimPlugins.render-markdown-nvim
-  pkgs.vimPlugins.markdown-preview-nvim
-  pkgs.vimPlugins.snacks-nvim
-  pkgs.vimPlugins.bufferline-nvim
-  pkgs.vimPlugins.vim-nix
-  pkgs.vimPlugins.grug-far-nvim
+  pkgs.vimPlugins.nvim-lspconfig # language servers
+  pkgs.vimPlugins.blink-cmp # suggestions while typing
+  pkgs.vimPlugins.vim-nix # indentation for Nix
+  pkgs.vimPlugins.fzf-lua # finder
+  pkgs.vimPlugins.nvim-tree-lua # file tree
+  pkgs.vimPlugins.bufferline-nvim # open files at the top
+  pkgs.vimPlugins.mini-nvim # theme, icons, pairs, status line, block line
+  pkgs.vimPlugins.gitsigns-nvim # git changes
+  pkgs.vimPlugins.which-key-nvim # key hints
+  pkgs.vimPlugins.render-markdown-nvim # nicer Markdown
+
+  # Databases
   pkgs.vimPlugins.vim-dadbod
   pkgs.vimPlugins.vim-dadbod-ui
   pkgs.vimPlugins.vim-dadbod-completion
